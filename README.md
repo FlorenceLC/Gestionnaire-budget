@@ -47,15 +47,14 @@ Le Gist sera créé automatiquement. L'ID s'affichera dans le champ prévu.
 
 ---
 
-## 📱 Installer comme application mobile
+## 📱 Installer comme application
 
-### iPhone / iPad (Safari)
-1. Ouvrir l'URL dans Safari
-2. Bouton **Partager** → **Sur l'écran d'accueil**
+1. Ouvrir l'URL GitHub Pages dans **Chrome** (Android) ou **Safari** (iPhone), pas dans un navigateur intégré à une autre app.
+2. **Android** : menu ⋮ → **Installer l'application** (ou bouton dans *Paramètres → Installer l'application*).
+3. **iPhone** : Partager → **Sur l'écran d'accueil**.
+4. En cas de doute, *Paramètres → Installer l'application* affiche un diagnostic (✅/❌).
 
-### Android (Chrome)
-1. Ouvrir l'URL dans Chrome
-2. Menu (⋮) → **Ajouter à l'écran d'accueil**
+Si une ancienne version s'affiche : *Paramètres → Vider le cache et recharger*.
 
 ---
 
