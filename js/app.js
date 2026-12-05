@@ -551,10 +551,47 @@ function setupPWA() {
     });
   }
 
-  let deferredPrompt;
+  setupInstall();
+}
+
+// ===== INSTALLATION PWA =====
+let deferredInstallPrompt = null;
+
+function setupInstall() {
+  const btn  = document.getElementById('installBtn');
+  const hint = document.getElementById('installHint');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (isStandalone) {
+    hint.textContent = '✓ MonBudget est déjà installée sur cet appareil.';
+    return;
+  }
+  if (isIOS) {
+    hint.innerHTML = 'Sur iPhone : ouvrez ce lien dans <strong>Safari</strong>, touchez <i class="fa-solid fa-arrow-up-from-bracket"></i> <strong>Partager</strong>, puis <strong>« Sur l\'écran d\'accueil »</strong>.';
+  } else {
+    hint.textContent = 'Si le bouton n\'apparaît pas : menu ⋮ de Chrome → « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »).';
+  }
+
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
-    deferredPrompt = e;
+    deferredInstallPrompt = e;
+    btn.style.display = '';
+    hint.textContent = 'Votre navigateur permet l\'installation directe :';
+  });
+
+  btn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') showToast('Application installée !', 'success');
+    deferredInstallPrompt = null;
+    btn.style.display = 'none';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    btn.style.display = 'none';
+    hint.textContent = '✓ MonBudget est installée.';
   });
 }
 
