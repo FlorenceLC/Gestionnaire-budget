@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#162133" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MonBudget" />
   <meta name="description" content="Tableau de bord financier personnel" />
   <title>MonBudget</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -452,6 +453,13 @@
             <i class="fa-solid fa-upload"></i> Importer JSON
             <input type="file" id="importJSON" accept=".json" style="display:none" />
           </label>
+        </div>
+      </div>
+      <div class="settings-card" id="installCard">
+        <h3><i class="fa-solid fa-mobile-screen-button"></i> Installer l'application</h3>
+        <p class="hint" id="installHint" style="margin-bottom:0.75rem">Ajoutez MonBudget à votre écran d'accueil pour l'ouvrir comme une vraie application.</p>
+        <div class="settings-actions">
+          <button class="btn-primary" id="installBtn" style="display:none"><i class="fa-solid fa-download"></i> Installer MonBudget</button>
         </div>
       </div>
       <div class="settings-card">

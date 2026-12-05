@@ -6,7 +6,7 @@
  * Le numéro de version est aussi affiché dans les paramètres.
  */
 
-const CACHE_VERSION = 'v4';  // ← incrémenter à chaque mise à jour
+const CACHE_VERSION = 'v5';  // ← incrémenter à chaque mise à jour
 const CACHE_NAME = `monbudget-${CACHE_VERSION}`;
 
 const ASSETS_TO_CACHE = [
@@ -19,8 +19,10 @@ const ASSETS_TO_CACHE = [
   './js/charts.js',
   './js/app.js',
   './manifest.json',
+  './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/maskable-512.png',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js'
@@ -96,9 +98,9 @@ self.addEventListener('fetch', event => {
         return response;
       })
       .catch(() => caches.match(event.request).then(cached =>
-        cached || (event.request.destination === 'document'
-          ? caches.match('./index.html')
-          : null)
+        cached ||
+        (event.request.destination === 'document' ? caches.match('./index.html') : null) ||
+        new Response('', { status: 504, statusText: 'Hors ligne' })
       ))
   );
 });
