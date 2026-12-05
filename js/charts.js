@@ -54,6 +54,7 @@ function deepMerge(target, source) {
 
 // ===== DASHBOARD CHARTS =====
 function renderDashboardCharts(data, mois, annee) {
+  if (typeof Chart === 'undefined') return;   // Chart.js non chargé : on ignore les graphiques
   // Donut — répartition dépenses
   const catMap = getDepensesParCategorie(data, mois, annee);
   const fixes = getDepensesFixes(data);
@@ -116,6 +117,7 @@ function renderDashboardCharts(data, mois, annee) {
 
 // ===== STATS CHARTS =====
 function renderStatsCharts(data, n) {
+  if (typeof Chart === 'undefined') return;
   const hist = getHistoriqueN(data, n);
 
   // Évolution revenus/dépenses

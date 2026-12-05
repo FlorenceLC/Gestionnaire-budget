@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function init() {
+  // Le Service Worker / l'installation passent AVANT tout le reste :
+  // une erreur d'affichage ne doit jamais empêcher l'installation de l'app.
+  try { setupPWA(); } catch (e) { console.warn('[MonBudget] PWA :', e); }
+
   loadSettings();
   setupNavigation();
   setupMobileNav();
@@ -24,15 +28,16 @@ function init() {
   // Render initial — support du hash URL (raccourcis PWA)
   const hashSection = window.location.hash.replace('#', '') || 'dashboard';
   const validSections = ['dashboard','revenus','depenses-fixes','depenses-variables','abonnements','couple','statistiques','parametres'];
-  navigateTo(validSections.includes(hashSection) ? hashSection : 'dashboard');
+  try {
+    navigateTo(validSections.includes(hashSection) ? hashSection : 'dashboard');
+  } catch (e) { console.error('[MonBudget] Rendu initial :', e); }
 
   // Charger depuis le Gist au démarrage si configuré
   if (AppState.settings.githubToken && AppState.settings.gistId) {
     autoLoadFromGist();
   }
 
-  // PWA install
-  setupPWA();
+
 }
 
 // ===== NAVIGATION =====
@@ -589,6 +594,8 @@ function setupInstall() {
     btn.style.display = 'none';
   });
 
+  runInstallDiagnostic();
+
   window.addEventListener('appinstalled', () => {
     btn.style.display = 'none';
     hint.textContent = '✓ MonBudget est installée.';
@@ -777,3 +784,42 @@ function setupVirementsForm() {
 document.addEventListener('DOMContentLoaded', () => {
   setupVirementsForm();
 });
+
+
+// ===== DIAGNOSTIC D'INSTALLATION =====
+// Affiche dans Paramètres ce qui bloque (ou non) l'installation.
+async function runInstallDiagnostic() {
+  const box = document.getElementById('installDiag');
+  if (!box) return;
+  const rows = [];
+  const add = (label, ok, detail) => rows.push({ label, ok, detail });
+
+  add('Connexion sécurisée (HTTPS)', window.isSecureContext, window.isSecureContext ? '' : 'Ouvrez le lien https://…github.io');
+
+  try {
+    const link = document.querySelector('link[rel="manifest"]');
+    const r = await fetch(link.href, { cache: 'no-store' });
+    const m = await r.json();
+    add('Manifest lisible', r.ok, m.name || '');
+    const sizes = (m.icons || []).map(i => i.sizes);
+    add('Icônes 192 et 512', sizes.includes('192x192') && sizes.includes('512x512'), '');
+    const probe = await fetch(new URL(m.icons.find(i => i.sizes === '512x512').src, link.href), { cache: 'no-store' });
+    add('Fichier icône 512 accessible', probe.ok, probe.ok ? '' : 'Dossier icons/ absent sur GitHub ?');
+  } catch (e) {
+    add('Manifest lisible', false, 'manifest.json introuvable ou invalide');
+  }
+
+  if ('serviceWorker' in navigator) {
+    const reg = await navigator.serviceWorker.getRegistration();
+    add('Service Worker actif', !!(reg && reg.active), reg ? '' : 'Rechargez la page une fois');
+  } else {
+    add('Service Worker actif', false, 'Navigateur non compatible');
+  }
+
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  add('Ouverte dans Chrome (pas en mode app)', !standalone, standalone ? 'Déjà installée' : '');
+
+  box.innerHTML = rows.map(r =>
+    `<div class="version-row"><span>${r.ok ? '✅' : '❌'} ${r.label}</span><strong style="font-size:0.72rem;color:var(--text-3);font-weight:500;text-align:right">${r.detail || ''}</strong></div>`
+  ).join('');
+}
