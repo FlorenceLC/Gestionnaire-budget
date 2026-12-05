@@ -6,7 +6,7 @@
  * Le numéro de version est aussi affiché dans les paramètres.
  */
 
-const CACHE_VERSION = 'v6';  // ← incrémenter à chaque mise à jour
+const CACHE_VERSION = 'v7';  // ← incrémenter à chaque mise à jour
 const CACHE_NAME = `monbudget-${CACHE_VERSION}`;
 
 const ASSETS_TO_CACHE = [
