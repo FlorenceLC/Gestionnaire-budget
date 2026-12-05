@@ -549,8 +549,10 @@ function setupPWA() {
       .catch(err => console.warn('[MonBudget] SW non enregistré :', err));
 
     // Écouter les messages du SW (notification de mise à jour)
+    // Bandeau uniquement s'il s'agit d'une vraie mise à jour (pas à la 1re installation)
+    const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('message', event => {
-      if (event.data?.type === 'SW_UPDATED') {
+      if (event.data?.type === 'SW_UPDATED' && hadController) {
         showUpdateBanner();
       }
     });

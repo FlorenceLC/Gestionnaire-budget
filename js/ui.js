@@ -407,9 +407,9 @@ function renderVirements() {
         <i class="fa-solid ${icon}"></i>
       </div>
       <div class="item-info">
-        <div class="item-name" style="display:flex;align-items:center;gap:0.4rem;">
+        <div class="item-name item-name-flex">
           <span class="${badgeClass}">${label}</span>
-          ${subtitle ? `<span style="font-size:0.82rem;color:var(--text-2)">${subtitle}</span>` : ''}
+          ${subtitle ? `<span class="vsub">${subtitle}</span>` : ''}
         </div>
         <div class="item-meta">${v.date ? formatDate(v.date) : 'Récurrent mensuel'}</div>
       </div>
